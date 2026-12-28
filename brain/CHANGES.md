@@ -28,3 +28,9 @@
 - **What:** the connection through the database API; SQL that runs on version 10 (a trigger in place of a generated column, ids made without the newer built-in function, one column name written with "as"); a login with few rights; the demo refuses the live database. New packages: `ws`, `@vercel/oidc`.
 - **Decisions:** D-018 to D-020. **Risks:** R-012, R-013.
 - **Verification:** V-014 to V-017.
+
+## C-005, 28 Dec 2026: a plain page when the database can't be reached
+- **Files:** `src/app/error.tsx`.
+- **Why:** the first try on Vercel, before the database API was open to it, showed a bare server error on the sign-in page.
+- **What:** the pages outside the menu now say what to do meanwhile.
+- **Verification:** `npm run typecheck`, `npm run build` and 143 of 143 page tests VERIFIED. How the page looks: NOT VERIFIED.
