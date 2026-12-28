@@ -34,3 +34,8 @@
 - **Why:** the first try on Vercel, before the database API was open to it, showed a bare server error on the sign-in page.
 - **What:** the pages outside the menu now say what to do meanwhile.
 - **Verification:** `npm run typecheck`, `npm run build` and 143 of 143 page tests VERIFIED. How the page looks: NOT VERIFIED.
+
+## C-006, 28 Dec 2026: the database API's final client
+- **Files:** `src/lib/alffy-db.ts`.
+- **Why:** the final version wakes a sleeping API, tries again, and survives a dropped connection.
+- **Verification:** V-018, V-019.

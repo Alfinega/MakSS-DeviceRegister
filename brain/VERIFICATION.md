@@ -21,3 +21,5 @@ All on 28 Dec 2026, on Node 22.24 and PostgreSQL 16, with invented people only.
 | V-015 | The same rules on PostgreSQL 16 | `npm test` | VERIFIED, 87 of 87 passed |
 | V-016 | The same rules through a local copy of the database API, in front of version 10 | `npm test` with `ALFFY_DB_URL` set and Vercel's identity stood in for | VERIFIED, 86 passed and 1 skipped |
 | V-017 | The live API from Vercel | None yet | NOT VERIFIED |
+| V-018 | The live site before the database API listed this project | Opened the site in a browser | VERIFIED: every page stayed shut |
+| V-019 | The API's final client, on PostgreSQL 16 and 10 | `npm test`, `npm run build && npm run test:http` | VERIFIED, 87 of 87 and 143 of 143 |
