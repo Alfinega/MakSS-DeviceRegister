@@ -37,3 +37,12 @@ Unique live serial number; one open hold per device; no approval without both si
 - **A new kind of case:** add a row to `incident_type`.
 - **A new decision:** add an entry to `SETTINGS`, then use it in a service.
 - **The biodata system:** `learner.biodata_ref` is ready to hold its learner id. See T-006.
+
+## Live (added 28 Dec 2026)
+```mermaid
+flowchart LR
+  B[Staff browser] -->|HTTPS| V[Next.js on Vercel, Singapore]
+  V -->|secure WebSocket, signed identity| A[Alffy database API on cPanel]
+  A --> D[(PostgreSQL 10)]
+```
+`src/lib/db.ts` uses `ALFFY_DB_URL` when it is set, and `DATABASE_URL` otherwise.

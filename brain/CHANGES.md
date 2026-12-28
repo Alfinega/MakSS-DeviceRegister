@@ -21,3 +21,10 @@
 - **What:** a protected page for the first account; the school's section numbers and wording taken out of the public copy; a check that the site never serves this folder.
 - **Decisions:** D-016, D-017. **Risks:** R-011.
 - **Verification:** V-011 to V-013.
+
+## C-004, 28 Dec 2026: ready for the live database
+- **Files:** `src/lib/db.ts`, `src/lib/alffy-db.ts` (the API's own client, copied), `src/lib/env.ts`, `src/lib/schemas.ts`, `src/lib/services/reports.ts`, `db/000_auth.sql`, `db/001_init.sql`, `db/live/app-rights.sql`, `scripts/migrate.ts`, `scripts/seed-demo.ts`, `vercel.json`, `vitest.config.ts`, `tests/setup.ts`, `tests/helpers.ts`, `tests/database.test.ts`, `tests/storage.test.ts`, `tests/setup.test.ts`, `package.json`.
+- **Why:** the site runs on Vercel and the database on the owner's cPanel, which has PostgreSQL 10.
+- **What:** the connection through the database API; SQL that runs on version 10 (a trigger in place of a generated column, ids made without the newer built-in function, one column name written with "as"); a login with few rights; the demo refuses the live database. New packages: `ws`, `@vercel/oidc`.
+- **Decisions:** D-018 to D-020. **Risks:** R-012, R-013.
+- **Verification:** V-014 to V-017.

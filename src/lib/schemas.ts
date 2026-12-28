@@ -18,7 +18,7 @@ const keys = <T extends Record<string, string>>(o: T) => Object.keys(o) as [keyo
 
 const line = (max: number, message = "Fill this in") => z.string({ error: message }).trim().min(1, message).max(max, `Keep this under ${max} characters`);
 const maybe = (max: number) => z.string().trim().max(max, `Keep this under ${max} characters`).optional().transform((v) => v || undefined);
-const id = z.uuid("Choose one from the list");
+const id = z.guid("Choose one from the list");
 const ticked = z.union([z.literal("on"), z.boolean()]).optional().transform((v) => v === "on" || v === true);
 const date = z.iso.date("Choose a date");
 const pastDate = date.refine((d) => d <= today(), "This date is in the future");

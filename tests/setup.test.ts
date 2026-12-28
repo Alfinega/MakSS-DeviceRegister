@@ -2,13 +2,13 @@ import { beforeAll, describe, expect, it } from "vitest";
 import { pool } from "@/lib/db";
 import { env } from "@/lib/env";
 import { firstManager, setupOpen } from "@/lib/services/setup";
-import { staff } from "./helpers";
+import { owner, staff } from "./helpers";
 
 const good = { code: "a-set-up-code-only-for-tests", name: "First Person", email: "First@Example.test", password: "three unrelated words", again: "three unrelated words" };
 const people = async () => Number((await pool.query('select count(*) n from "user"')).rows[0].n);
 
 describe("the first account", () => {
-  beforeAll(async () => { await pool.query('delete from "user"'); });
+  beforeAll(async () => { await owner.query('delete from "user"'); });
   it("needs the set-up code, and says nothing more to a stranger", async () => {
     expect(await setupOpen()).toBe(true);
     await expect(firstManager({ ...good, code: "a-set-up-code-only-for-test" }, "9.9.9.1")).rejects.toThrow(/set-up code isn't right/);
@@ -36,7 +36,7 @@ describe("the first account", () => {
     await expect(firstManager({ ...good, email: "third@example.test" }, "9.9.9.6")).rejects.toThrow(/already made/);
   });
   it("doesn't exist where no code is set", async () => {
-    await pool.query('delete from "user"');
+    await owner.query('delete from "user"');
     const code = env.SETUP_CODE;
     env.SETUP_CODE = undefined;
     try { expect(await setupOpen()).toBe(false); await expect(firstManager(good, "9.9.9.7")).rejects.toThrow(/already made/); } finally { env.SETUP_CODE = code; }

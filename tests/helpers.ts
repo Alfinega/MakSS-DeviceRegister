@@ -1,9 +1,13 @@
+import pg from "pg";
 import { pool, one } from "@/lib/db";
 import type { Actor, Role } from "@/lib/permissions";
 import { createStaff, addTerm, startTerm, setClassPermissions, decide } from "@/lib/services/admin";
 import { addLearner } from "@/lib/services/learners";
 import { applyForDevice, approveDevice } from "@/lib/services/devices";
 import type { SettingKey } from "@/lib/settings";
+
+/** The login that owns the tables. The code under test never uses it. */
+export const owner = new pg.Pool({ connectionString: process.env.OWNER_URL, max: 2 });
 
 let n = 0;
 const run = Math.random().toString(36).slice(2, 7); // test files share one database

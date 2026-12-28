@@ -17,3 +17,7 @@ All on 28 Dec 2026, on Node 22.24 and PostgreSQL 16, with invented people only.
 | V-011 | First account: wrong code, guessing, two people at once, after an account exists, no code set | `npm test` | VERIFIED, 85 of 85 passed, 6 of them new |
 | V-012 | Pages over HTTP, with `/setup`, `/brain`, `/db` and `/.env.local` answering 404 | `npm run build && npm run test:http` | VERIFIED, 143 of 143 passed |
 | V-013 | Nothing private in the public copy | Searched every file for names, emails, phone numbers, keys, section numbers and wording from the school's documents | VERIFIED |
+| V-014 | Rules and pages on PostgreSQL 10.22, with the app's few rights | `TEST_DATABASE_URL=... npm test` and `npm run test:http` | First run FAILED: ids were not in the form the checks expect, and a column name is a reserved word there. After the fixes VERIFIED: 86 passed and 1 skipped (Better Auth's tool can't read version 10), and 143 of 143 |
+| V-015 | The same rules on PostgreSQL 16 | `npm test` | VERIFIED, 87 of 87 passed |
+| V-016 | The same rules through a local copy of the database API, in front of version 10 | `npm test` with `ALFFY_DB_URL` set and Vercel's identity stood in for | VERIFIED, 86 passed and 1 skipped |
+| V-017 | The live API from Vercel | None yet | NOT VERIFIED |

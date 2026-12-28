@@ -1,5 +1,11 @@
--- Makindye SS Device Register: first schema.
--- 
+-- Makindye SS Device Register: first schema. Runs on PostgreSQL 10 and later, because the live database is version 10.
+
+-- PostgreSQL 13 and later, and the live server, have this function already.
+do $$ begin
+  if to_regprocedure('gen_random_uuid()') is null then
+    execute 'create function gen_random_uuid() returns uuid language sql volatile as ''select overlay(overlay(md5(random()::text || clock_timestamp()::text || random()::text) placing ''''4'''' from 13) placing substr(''''89ab'''', 1 + floor(random()*4)::int, 1) from 17)::uuid''';
+  end if;
+end $$;
 
 create table term (
   id uuid primary key default gen_random_uuid(),
@@ -71,7 +77,7 @@ create table device (
   make text not null,
   model text not null,
   serial text,
-  serial_key text generated always as (nullif(upper(regexp_replace(coalesce(serial,''), '[^A-Za-z0-9]', '', 'g')), '')) stored,
+  serial_key text,                  -- the serial number without spaces and dashes, kept by the trigger below
   identifying_mark text,
   mac_address text,
   takes_sim boolean not null default false,
@@ -101,6 +107,12 @@ create table device (
   check (not (kind = 'learner' and status = 'approved' and takes_sim and not sim_removed)),
   check (not (kind = 'learner' and status = 'approved') or (student_signed_on is not null and parent_signed_on is not null))
 );
+create function keep_serial_key() returns trigger language plpgsql as $$
+begin
+  new.serial_key := nullif(upper(regexp_replace(coalesce(new.serial,''), '[^A-Za-z0-9]', '', 'g')), '');
+  return new;
+end $$;
+create trigger device_serial_key before insert or update on device for each row execute procedure keep_serial_key();
 create unique index one_live_serial on device (serial_key) where serial_key is not null and status in ('pending','approved','suspended');
 create index device_learner on device (learner_id);
 create index device_list on device (kind, status, type_code);
@@ -286,8 +298,8 @@ create function refuse_change() returns trigger language plpgsql as $$
 begin
   raise exception '% is append-only', tg_table_name using errcode = 'restrict_violation';
 end $$;
-create trigger audit_append_only before update or delete on audit_log for each row execute function refuse_change();
-create trigger audit_no_truncate before truncate on audit_log for each statement execute function refuse_change();
-create trigger movement_append_only before update or delete on movement for each row execute function refuse_change();
-create trigger movement_no_truncate before truncate on movement for each statement execute function refuse_change();
-create trigger note_append_only before delete on incident_note for each row execute function refuse_change();
+create trigger audit_append_only before update or delete on audit_log for each row execute procedure refuse_change();
+create trigger audit_no_truncate before truncate on audit_log for each statement execute procedure refuse_change();
+create trigger movement_append_only before update or delete on movement for each row execute procedure refuse_change();
+create trigger movement_no_truncate before truncate on movement for each statement execute procedure refuse_change();
+create trigger note_append_only before delete on incident_note for each row execute procedure refuse_change();

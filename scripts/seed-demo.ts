@@ -8,6 +8,7 @@ import { addLearner } from "../src/lib/services/learners";
 import { askForUse, decideUse, handIn, handOut, listPlaces, listRequests } from "../src/lib/services/storage";
 import { today, toLocal } from "../src/lib/time";
 
+if (process.env.ALFFY_DB_URL) { console.error("The demo is never added to the live database."); process.exit(1); }
 const { rows } = await pool.query(`select (select count(*) from learner) + (select count(*) from "user") n`);
 if (Number(rows[0].n) > 0) { console.error("This database already holds people, so the demo wasn't added. Use an empty one."); process.exit(1); }
 

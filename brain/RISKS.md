@@ -13,3 +13,5 @@
 | R-009 | "School days" for a review are counted as weekdays, because the system doesn't know the school's holidays | The reviewer sees a late mark and decides |
 | R-010 | Staff may write private details in free-text boxes | The forms say what to leave out; train staff |
 | R-011 | The repo is public, so anyone can read how the rules work | No secret, name or school document goes in. Protection comes from sign-in and permissions, not from hidden code |
+| R-012 | PostgreSQL 10 has had no security fixes since November 2022, and the hosting offers nothing newer | Only the API reaches it, with a login that has few rights. Move to a newer server when there is one |
+| R-013 | If the hosting or the API is down, the site can't work | Same paper fallback as R-008 |

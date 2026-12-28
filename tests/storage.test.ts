@@ -5,7 +5,7 @@ import { applyForDevice, setDeviceStatus, setException } from "@/lib/services/de
 import { askForUse, cancelUse, decideUse, devicesOut, handIn, handOut, isLate, listRequests, requestsFor } from "@/lib/services/storage";
 import { savePlace } from "@/lib/services/admin";
 import { fromLocal, today, toLocal } from "@/lib/time";
-import { application, clearSettings, crew, device, learner, placeId, registered, set, term } from "./helpers";
+import { application, clearSettings, crew, device, learner, placeId, registered, set, term, owner } from "./helpers";
 
 let c: Record<"manager" | "principal" | "dos" | "storage" | "teacher", Actor>;
 let library: string, classroom: string, dorm: string;
@@ -66,10 +66,14 @@ describe("handing in and giving out", () => {
     await expect(handOut(c.storage, id, { reason: "permitted_place" })).rejects.toThrow(/Choose the place/);
   });
   it("the record of movements can't be changed or deleted, even in the database", async () => {
-    await expect(pool.query("update movement set note='x'")).rejects.toThrow(/append-only/);
-    await expect(pool.query("delete from movement")).rejects.toThrow(/append-only/);
-    await expect(pool.query("truncate movement")).rejects.toThrow(/append-only/);
-    await expect(pool.query("delete from audit_log")).rejects.toThrow(/append-only/);
+    await expect(pool.query("update movement set note='x'")).rejects.toThrow(/permission denied/);
+    await expect(owner.query("update movement set note='x'")).rejects.toThrow(/append-only/);
+    await expect(pool.query("delete from movement")).rejects.toThrow(/permission denied/);
+    await expect(owner.query("delete from movement")).rejects.toThrow(/append-only/);
+    await expect(pool.query("truncate movement")).rejects.toThrow(/permission denied|not allowed/);
+    await expect(owner.query("truncate movement")).rejects.toThrow(/append-only/);
+    await expect(pool.query("delete from audit_log")).rejects.toThrow(/permission denied/);
+    await expect(owner.query("delete from audit_log")).rejects.toThrow(/append-only/);
   });
 });
 

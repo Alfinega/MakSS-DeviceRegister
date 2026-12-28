@@ -1,11 +1,13 @@
 import pg from "pg";
+import { apiPool } from "./alffy-db";
 import { env } from "./env";
 
 pg.types.setTypeParser(1082, (v) => v); // keep a date as "2027-02-01", with no time zone attached
 pg.types.setTypeParser(20, Number); // counts
 
 const store = globalThis as unknown as { pool?: pg.Pool };
-export const pool = (store.pool ??= new pg.Pool({ connectionString: env.DATABASE_URL, max: 10 }));
+// Live, the database is behind the owner's database API, which knows this app by the identity Vercel signs for it. Anywhere else it is a plain connection.
+export const pool = (store.pool ??= env.ALFFY_DB_URL ? apiPool({ url: env.ALFFY_DB_URL }) : new pg.Pool({ connectionString: env.DATABASE_URL, max: 10 }));
 
 export type Db = { query: pg.Pool["query"] };
 

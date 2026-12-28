@@ -31,7 +31,7 @@ npm run demo:seed
 It prints five sign-ins, one for each role.
 
 ## Check it
-The tests need a second, empty database called `makss_devices_test`. They wipe it on every run. To use another address, set `TEST_DATABASE_URL`; its name must contain `test`.
+The tests need a second, empty database called `makss_devices_test`. They wipe it on every run, and sign in as a login with the few rights the live site has. Make that login once: `create role makss_app login password 'local-only';`. To use another address, set `TEST_DATABASE_URL`; its name must contain `test`.
 
 ```sh
 npm run typecheck
@@ -48,3 +48,6 @@ pg_restore --no-owner -d "$NEW_DATABASE_URL" register.dump
 ```
 
 A backup holds children's names and parents' phone numbers. Keep it as carefully as the system itself.
+
+## Live
+Vercel runs the site from the `alffy` branch. It needs `ALFFY_DB_URL`, `BETTER_AUTH_URL` and `BETTER_AUTH_SECRET`, and `SETUP_CODE` until the first account is made. The tables are made on the hosting, by the login that owns them: `db/000_auth.sql`, `db/001_init.sql`, then `db/live/app-rights.sql`.

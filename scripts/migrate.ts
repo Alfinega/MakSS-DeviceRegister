@@ -1,11 +1,7 @@
-// Applies db/*.sql in order, once each, and Better Auth's own tables.
+// Applies db/*.sql in order, once each. The live database is on the owner's hosting: its tables are made there, by the login that owns them, never by the app.
 import { readdir, readFile } from "node:fs/promises";
-import { getMigrations } from "better-auth/db/migration";
-import { auth } from "../src/lib/auth";
 import { pool, tx } from "../src/lib/db";
 
-const { runMigrations } = await getMigrations(auth.options);
-await runMigrations();
 await pool.query("create table if not exists schema_step (name text primary key, applied_at timestamptz not null default now())");
 const done = new Set((await pool.query("select name from schema_step")).rows.map((r) => r.name));
 const dir = new URL("../db/", import.meta.url);

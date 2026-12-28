@@ -17,7 +17,7 @@ export async function dashboard(actor: Actor) {
   const n = await one<{ pending: number; approved: number; storage: number; unconfirmed: number; held: number; waiting_release: number; open: number; serious: number; requests: number; faulty: number; equipment: number }>(pool, `select
     (select count(*) from device where status='pending') pending,
     (select count(*) from device where status='approved' and kind='learner') approved,
-    (select count(*) from device where custody='storage') storage,
+    (select count(*) from device where custody='storage') as storage,
     (select count(*) from device where status='approved' and kind='learner' and confirmed_term_id is distinct from (select id from term where is_current)) unconfirmed,
     (select count(*) from held_item where returned_at is null) held,
     (select count(*) from held_item where returned_at is null and level>=3 and released_at is null) waiting_release,
