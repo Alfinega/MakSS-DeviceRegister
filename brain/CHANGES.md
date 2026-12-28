@@ -39,3 +39,8 @@
 - **Files:** `src/lib/alffy-db.ts`.
 - **Why:** the final version wakes a sleeping API, tries again, and survives a dropped connection.
 - **Verification:** V-018, V-019.
+
+## C-007, 28 Dec 2026: live
+- **What:** pull request 1 merged into `alffy` on the owner's word to put everything live. Vercel serves it from Singapore, on the live database, which is empty.
+- **Verification:** V-020.
+- **Not finished:** the owner makes the first account at `/setup`, then removes `SETUP_CODE` from the hosting settings.

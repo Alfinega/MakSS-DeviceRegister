@@ -23,3 +23,4 @@ All on 28 Dec 2026, on Node 22.24 and PostgreSQL 16, with invented people only.
 | V-017 | The live API from Vercel | None yet | NOT VERIFIED |
 | V-018 | The live site before the database API listed this project | Opened the site in a browser | VERIFIED: every page stayed shut |
 | V-019 | The API's final client, on PostgreSQL 16 and 10 | `npm test`, `npm run build && npm run test:http` | VERIFIED, 87 of 87 and 143 of 143 |
+| V-020 | The live site after the merge, commit f53cff2 | Opened it in a real browser (Chromium) at computer width and 500 px wide | PARTIALLY VERIFIED: sign-in page and `/setup` open and look right, a page without signing in goes to sign-in, `/brain` is not found, no errors in the log. No account has been made there, so signing in and saving on the live site are NOT VERIFIED |
