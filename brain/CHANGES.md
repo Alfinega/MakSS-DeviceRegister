@@ -1,0 +1,23 @@
+# Changes
+
+## C-001, 28 Dec 2026: first version
+- **Files:** everything in the folder.
+- **Why:** a device register was needed for the Digital Manager's duties.
+- **What:** application and approval with tags, lookup, storage in and out, requests to use devices elsewhere, cases with levels and reviews, held items and returns, school equipment, learner import and erasing, 15 school decisions as settings, reports, printed register, label and slip, six Excel workbooks, staff accounts, activity log, demo data.
+- **Decisions:** D-001 to D-015.
+- **Risks:** R-001 to R-010.
+- **Verification:** V-001 to V-010.
+- **Not finished:** see TASKS.
+
+## C-002, 28 Dec 2026: the type check works in a fresh copy
+- **Files:** `package.json`.
+- **Why:** in a new folder, `npm run typecheck` failed until the first build had made the page types.
+- **What:** the script makes the page types first, then checks.
+- **Verification:** V-010.
+
+## C-003, 28 Dec 2026: ready for a public repo and a live site
+- **Files:** `src/lib/services/setup.ts`, `src/app/setup/`, `src/app/actions.ts`, `src/lib/env.ts`, `src/app/login/page.tsx`, `tests/setup.test.ts`, `tests/http/app.test.ts`; wording in `src/lib`, `src/app`, `db`, `tests`, `brain` and `README.md`.
+- **Why:** the owner gave the repo and asked for the system to go live.
+- **What:** a protected page for the first account; the school's section numbers and wording taken out of the public copy; a check that the site never serves this folder.
+- **Decisions:** D-016, D-017. **Risks:** R-011.
+- **Verification:** V-011 to V-013.
